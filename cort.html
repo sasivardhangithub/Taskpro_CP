@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskPro - My Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* CSS for the Cart Notification Badge */
+    #cart-count-badge {
+        position: relative;
+        top: -10px;
+        left: -5px;
+        padding: .35em .65em;
+        font-size: 75%;
+    }
+    .card {
+      height: 100%;
+    }
+    .card-body p {
+      font-size: 18px;
+      font-weight: bold;
+      color: #3528a7;
+    }
+    .card-img-top {
+      height: 200px; 
+      object-fit: contain; 
+    }
+  </style>
+</head>
+<body class="bg-dark text-white">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu" style="background:#f8f9fa; border:1px solid #ccc; min-width:180px;">
+
+              <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Men ▸</a>
+      <ul class="dropdown-menu">
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Summerwear</a></li>
+            <li><a class="dropdown-item" href="#">Casual</a></li>
+
+          </ul>
+        </li>
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Cotton Pant</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Women ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Crop Tops</a></li>
+            <li><a class="dropdown-item" href="#">Blouses</a></li>
+            <li><a class="dropdown-item" href="#">Korean</a></li>
+          </ul>
+        </li>
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Leggings</a></li>
+            <li><a class="dropdown-item" href="#">Palazzo</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Child ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Clothes ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Baby Wear</a></li>
+            <li><a class="dropdown-item" href="#">T-Shirts</a></li>
+            <li><a class="dropdown-item" href="#">Shorts</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Gym ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Equipments ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Dumbbells</a></li>
+            <li><a class="dropdown-item" href="#">Treadmill</a></li>
+            <li><a class="dropdown-item" href="#">Yoga Mat</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Others ▸</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Accessories</a></li>
+        <li><a class="dropdown-item" href="#">Bags</a></li>
+        <li><a class="dropdown-item" href="#">Shoes</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html">
+            <i class="fa-solid fa-cart-shopping"></i>Cart 
+            <span id="cart-count-badge" class="badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+            <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi,Sasi</h6></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<br><br><br><br>
+
+<section class="container mt-5">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-cart-shopping"></i> My Shopping Cart</h2>
+    
+    <div class="row g-4" id="cart-items-container">
+        </div>
+
+    <div class="row mt-5 mb-5" id="cart-actions-row" style="display: none;">
+        <div class="col-12 d-flex justify-content-end"> 
+            <a href="homepage.html" class="btn btn-lg btn-outline-info me-3">
+                <i class="fa-solid fa-plus"></i> Add More Items
+            </a>
+            <div style="flex-grow: 1;"></div> 
+            <button class="btn btn-lg btn-primary" id="complete-cart">
+                <i class="fa-solid fa-check"></i> Complete Cart
+            </button>
+        </div>
+    </div>
+
+    <div style="color:blueviolet" class="text text-center">
+        <p> © 2025 TaskPro. All rights reserved. ❤</p>
+    </div>
+</section>
+
+<script>
+    // --- Cart Management Functions ---
+
+    // 1. Retrieves cart data from browser's local storage
+    function getCart() {
+        const cart = localStorage.getItem('shoppingCart');
+        // Example structure for a cart item: {id: "1", name: "Shirt", price: 1000, quantity: 1, image: "url"}
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    // 2. Saves the updated cart array back to local storage
+    function saveCart(cart) {
+        localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        renderCart(); // Re-render the UI
+        updateCartBadge(); // Update the notification count
+    }
+
+    // 3. Updates the badge count in the navbar
+    function updateCartBadge() {
+        const cart = getCart();
+        const totalQuantity = cart.reduce((total, item) => total + (item.quantity || 0), 0); 
+        const badge = document.getElementById('cart-count-badge');
+        
+        if (badge) {
+            badge.textContent = totalQuantity;
+            badge.style.display = totalQuantity > 0 ? 'inline-block' : 'none';
+        }
+    }
+    
+    // 4. Builds and displays the cart cards
+    function renderCart() {
+        const cart = getCart();
+        const container = document.getElementById('cart-items-container');
+        const actionRow = document.getElementById('cart-actions-row');
+        container.innerHTML = '';
+        
+        if (cart.length === 0) {
+            container.innerHTML = '<div class="col-12"><div class="alert alert-info text-center">Your cart is empty! <a href="homepage.html" class="alert-link">Start shopping here.</a></div></div>';
+            if (actionRow) actionRow.style.display = 'none';
+        } else {
+            if (actionRow) actionRow.style.display = 'flex';
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+
+                const itemHtml = `
+                    <div class="col-12 col-md-6 col-lg-4 product-item" data-product-id="${item.id}">
+                        <div class="card h-100 shadow-sm bg-secondary text-white">
+                            <img src="${item.image}" class="card-img-top" alt="${item.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${item.name}</h5>
+                                <p>Price: ₹ ${item.price.toFixed(2)}</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <button class="btn btn-sm btn-danger minus-btn me-2" data-id="${item.id}">-</button>
+                                    <span class="quantity-display fs-5 me-2">${item.quantity}</span>
+                                    <button class="btn btn-sm btn-success plus-btn" data-id="${item.id}">+</button>
+                                </div>
+                                <h6 class="text-warning">Subtotal: ₹ ${(itemTotal).toFixed(2)}</h6>
+                                <button class="btn btn-outline-danger remove-btn mt-2 w-100" data-id="${item.id}">
+                                    <i class="fa-solid fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHtml;
+            });
+        }
+
+        updateCartBadge();
+        attachEventListeners();
+    }
+
+    // 5. Attaches click handlers to the new buttons (Plus, Minus, Remove)
+    function attachEventListeners() {
+        // PLUS button handler
+        document.querySelectorAll('.plus-btn').forEach(btn => {
+            btn.onclick = () => {
+                const id = btn.getAttribute('data-id');
+                let cart = getCart();
+                const item = cart.find(i => i.id === id);
+
+                if (item) {
+                    item.quantity += 1;
+                    saveCart(cart); // Saves and re-renders
+                }
+            };
+        });
+
+        // MINUS button handler
+        document.querySelectorAll('.minus-btn').forEach(btn => {
+            btn.onclick = () => {
+                const id = btn.getAttribute('data-id');
+                let cart = getCart();
+                const itemIndex = cart.findIndex(i => i.id === id);
+
+                if (itemIndex > -1) {
+                    if (cart[itemIndex].quantity > 1) {
+                        cart[itemIndex].quantity -= 1;
+                    } else {
+                        // If quantity is 1, remove the item entirely
+                        cart.splice(itemIndex, 1);
+                    }
+                    saveCart(cart); // Saves and re-renders
+                }
+            };
+        });
+
+        // Remove button handler
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+            btn.onclick = () => {
+                const id = btn.getAttribute('data-id');
+                let cart = getCart();
+                const updatedCart = cart.filter(item => item.id !== id);
+                saveCart(updatedCart); // Saves and re-renders
+            };
+        });
+        
+        // --- COMPLETE CART BUTTON HANDLER ---
+        document.getElementById('complete-cart').onclick = () => {
+            // Redirects to the checkout page, which will read the saved cart data
+            window.location.href = 'checkout.html';
+        };
+    }
+
+    // Initial call on page load
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

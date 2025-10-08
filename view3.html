@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Dashboard - TaskPro</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="rani.CSS">
+
+  <style>
+    /* CSS for the Cart Notification Badge */
+    #cart-count-badge {
+        position: relative;
+        top: -10px;
+        left: -5px;
+        padding: .35em .65em;
+        font-size: 75%;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Dashboard Header */
+    header {
+      background: #1e1e1e;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid blueviolet;
+    }
+    header h1 {
+      color: #4cc9f0;
+      font-size: 24px;
+    }
+    nav a {
+      color: #ccc;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #4cc9f0;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #1c1c1c;
+      width: 220px;
+      height: calc(100vh - 60px);
+      padding: 20px;
+      border-right: 2px solid rgb(14, 106, 14);
+      position: sticky;
+      top: 60px;
+    }
+    .sidebar h3 {
+      color: #4cc9f0;
+      margin-bottom: 20px;
+    }
+    .sidebar a {
+      display: block;
+      color: #ccc;
+      padding: 10px 5px;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .sidebar a:hover {
+      background: #2a77a4;
+      color: #104251;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      padding: 20px 40px;
+    }
+
+    /* Product Section */
+    .product-container {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .product-container img {
+      width: 250px;
+      border-radius: 8px;
+    }
+    .product-info h2 {
+      color: #4cc9f0;
+    }
+    .price {
+      color: #4caf50;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+    .rating {
+      color: orange;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-block;
+      background: #4cc9f0;
+      padding: 10px 20px;
+      border-radius: 20px;
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    /* Related Products */
+    .related {
+      background: black;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .related h3 {
+      font-size: 22px;
+      color: #4cc9f0;
+    }
+    .related-products {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .related-item {
+      background: #2a2a2a;
+      border-radius: 10px;
+      padding: 10px;
+      width: 180px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .related-item:hover {
+      transform: scale(1.05);
+    }
+    .related-item img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .related-item h4 {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #fff;
+    }
+    .related-item .price {
+      font-size: 14px;
+      color: #4caf50;
+    }
+
+    /* Submenu position for multi-level dropdown */
+    .dropdown-submenu {
+      position: relative;
+    }
+    .dropdown-submenu > .dropdown-menu {
+      top: 0;
+      left: 100%;   /* push submenu to the right */
+      margin-top: -1px;
+      display: none; /* hide by default */
+    }
+    .dropdown-submenu:hover > .dropdown-menu {
+      display: block; /* show on hover */
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu" style="background:#f8f9fa; border:1px solid #ccc; min-width:180px;">
+
+              <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Men ▸</a>
+      <ul class="dropdown-menu">
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Summerwear</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Casual</a></li>
+
+          </ul>
+        </li>
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Jeans</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Cotton Pant</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Women ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Crop Tops</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Blouses</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Korean</a></li>
+          </ul>
+        </li>
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Jeans</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Leggings</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Palazzo</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Child ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Clothes ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Baby Wear</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">T-Shirts</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Shorts</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Gym ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Equipments ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Dumbbells</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Treadmill</a></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">Yoga Mat</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Others ▸</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#" style="width: 90%;">Accessories</a></li>
+        <li><a class="dropdown-item" href="#" style="width: 90%;">Bags</a></li>
+        <li><a class="dropdown-item" href="#" style="width: 90%;">Shoes</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html">
+            <i class="fa-solid fa-cart-shopping"></i>Cart 
+            <span id="cart-count-badge" class="badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#" style="width: 90%;">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+             <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi,Sasi</h6></li>
+            <li style="width: 90%;"><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li style="width: 90%;"><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li style="width: 90%;"><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li style="width: 90%;"><hr class="dropdown-divider"></li>
+            <li style="width: 90%;"><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <br><br><br><br>
+
+  <main class="content">
+    <section class="product-container">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIHsTw68lfvDhhnoRHc3nf4uVEZ-c-ee2ThQ&s" alt="">
+      <div class="product-info">
+        <h2>Summerwear</h2>
+        <div class="price">₹ 1399</div>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <p>Summerwear collection</p>
+        
+        <a href="#" class="btn add-to-cart-btn-view"
+            data-product-id="summerwear-tshirt" 
+            data-name="Summerwear T-Shirt" 
+            data-price="1399"
+            data-image-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIHsTw68lfvDhhnoRHc3nf4uVEZ-c-ee2ThQ&s">
+          🛒 Add to Cart
+        </a>
+        <a href="#related" class="btn">⭐ Related Products</a>
+      </div>
+    </section>
+
+    <section class="related" id="related">
+      <section class="container my-5" id="home">
+        <div class="text-center mb-4">
+          <h2><i class="fa-solid fa-box"></i> Related Products</h2>
+          <p class="text">Discover similar items you might like</p>
+          <br><br><br>
+          <p class="text">No Products Avalable</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section>
+    <hr class="my-4">
+    <div style="color:blueviolet" class="text text-center">
+      <p>© 2025 TaskPro. All rights reserved. ❤</p>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white py-3 mt-5 w-300 fixed-bottom">
+    <div class="d-flex justify-content-between align-items-center px-4">
+      <p class="mb-0">⚡ Welcome to TaskPro — Shop the best products today!</p>
+      <span class="badge bg-info text-dark fs-6 px-3 py-2">Products: 8</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 1. Helper functions for managing the cart in local storage
+    function getCart() {
+        const cart = localStorage.getItem('shoppingCart');
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        updateCartBadge(); // Update the badge after saving
+    }
+
+    // 2. Cart Notification Badge Logic
+    function updateCartBadge() {
+        const cart = getCart();
+        const totalQuantity = cart.reduce((total, item) => total + (item.quantity || 0), 0); 
+        const badge = document.getElementById('cart-count-badge');
+        
+        if (badge) {
+            badge.textContent = totalQuantity;
+            badge.style.display = totalQuantity > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartBadge(); // Initialize badge on load
+        
+        // 3. Event listener for the "Add to Cart" button
+        const addToCartBtn = document.querySelector('.add-to-cart-btn-view');
+
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function(e) {
+                // Prevent default navigation until item is saved
+                e.preventDefault(); 
+                
+                const productId = this.getAttribute('data-product-id');
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const image = this.getAttribute('data-image-src');
+
+                if (!productId || !name || isNaN(price)) {
+                    console.error("Missing critical product data for adding to cart.");
+                    return;
+                }
+
+                const product = {
+                    id: productId, 
+                    name: name,
+                    price: price, 
+                    image: image,
+                    quantity: 1 
+                };
+
+                let cart = getCart();
+                const existingItem = cart.find(item => item.id === product.id);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                saveCart(cart); 
+
+                // Redirect to the cart page only AFTER saving the item
+                window.location.href = 'cort.html';
+            });
+        }
+
+        // Existing JS for submenu toggle
+        document.querySelectorAll('.dropdown-submenu > a').forEach(function (element) {
+          element.addEventListener('click', function (e) {
+            let nextMenu = this.nextElementSibling;
+            if (nextMenu && nextMenu.classList.contains('dropdown-menu')) {
+              e.preventDefault();
+              nextMenu.classList.toggle('show');
+            }
+          });
+        });
+
+        window.addEventListener('click', function (e) {
+          document.querySelectorAll('.dropdown-menu.show').forEach(function (menu) {
+            if (!menu.parentElement.contains(e.target)) {
+              menu.classList.remove('show');
+            }
+          });
+        });
+    });
+  </script>
+</body>
+</html>

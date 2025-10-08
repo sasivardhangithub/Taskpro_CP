@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskPro - Shop Amazing Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="homepage.css">
+  <style>
+    /* CSS for the Cart Notification Badge */
+    #cart-count-badge {
+        position: relative;
+        top: -10px;
+        left: -5px;
+        padding: .35em .65em;
+        font-size: 75%;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu" style="background:#f8f9fa; border:1px solid #ccc; min-width:180px;">
+
+              <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Men ▸</a>
+      <ul class="dropdown-menu">
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Summerwear</a></li>
+            <li><a class="dropdown-item" href="#">Casual</a></li>
+
+          </ul>
+        </li>
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Cotton Pant</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Women ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Crop Tops</a></li>
+            <li><a class="dropdown-item" href="#">Blouses</a></li>
+            <li><a class="dropdown-item" href="#">Korean</a></li>
+          </ul>
+        </li>
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Leggings</a></li>
+            <li><a class="dropdown-item" href="#">Palazzo</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Child ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Clothes ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Baby Wear</a></li>
+            <li><a class="dropdown-item" href="#">T-Shirts</a></li>
+            <li><a class="dropdown-item" href="#">Shorts</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Gym ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Equipments ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Dumbbells</a></li>
+            <li><a class="dropdown-item" href="#">Treadmill</a></li>
+            <li><a class="dropdown-item" href="#">Yoga Mat</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Others ▸</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Accessories</a></li>
+        <li><a class="dropdown-item" href="#">Bags</a></li>
+        <li><a class="dropdown-item" href="#">Shoes</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html">
+            <i class="fa-solid fa-cart-shopping"></i>Cart 
+            <span id="cart-count-badge" class="badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+            <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi,Sasi</h6></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Show sub-menu on hover
+  document.querySelectorAll('.dropdown-submenu').forEach(function(el){
+    el.addEventListener('mouseenter', function(){
+      this.querySelector('.dropdown-menu').style.display = 'block';
+    });
+    el.addEventListener('mouseleave', function(){
+      this.querySelector('.dropdown-menu').style.display = 'none';
+    });
+  });
+</script>
+<br>
+<br>
+    <section class="container my-4">
+      <div class="card p-3 shadow-sm">
+        <h4><i class="fa-solid fa-filter"></i> Search & Filter</h4>
+        <div class="row g-2 mt-2">
+          <div class="col-md-5">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search products...">
+          </div>
+          <div class="col-md-3">
+            <input type="number" id="priceInput" class="form-control" placeholder="Max Price (₹)">
+          </div>
+          <div class="col-md-2">
+            <button id="applyFilter" class="btn btn-success w-100">✓ Apply</button>
+          </div>
+          <div class="col-md-2">
+            <button id="clearFilter" class="btn btn-danger w-100">✕ Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container my-5" id="home">
+      <div class="text-center mb-4">
+        <h2><i class="fa-solid fa-box"></i> Explore Products</h2>
+        <p class="text" style="height: 90%;">Browse our wide range of products</p>
+      </div>
+      <div class="row g-4" id="product">
+  
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="cotton-shirt" data-name="Cotton Shirt" data-price="999" data-image-src="https://www.simplikurta.com/cdn/shop/files/O1CN01sHdRQM1nOETJZ06Qi__2215870365079-0-cib-Photoroom.png?v=1710578374">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 999</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 ">
+      <i class="fa-solid fa-circle-xmark"></i> Out of Stock
+    </span>
+    <img src="https://www.simplikurta.com/cdn/shop/files/O1CN01sHdRQM1nOETJZ06Qi__2215870365079-0-cib-Photoroom.png?v=1710578374" class="card-img-top" alt="Cotton Shirt">
+    <div class="card-body text-center">
+      <h5 class="card-title">Cotton</h5>
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <button class="btn btn-primary bg-dark notify-btn">
+          <i class="fa-solid fa-bell"></i> Notify
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view1.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="korean-style-shirt" data-name="Korean Style Shirt" data-price="1599" data-image-src="https://www.thekoreanfashion.com/cdn/shop/files/Casual-Long-sleeved-Shirt-The-Korean-Fashion-2_84fb69e7-156a-4a4f-a42b-3534dcad6e70.jpg?v=1734571370&width=1000">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 1599</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-warning text-dark">
+      <i class="fa-solid fa-triangle-exclamation"></i> only 2 left
+    </span>
+    <img src="https://www.thekoreanfashion.com/cdn/shop/files/Casual-Long-sleeved-Shirt-The-Korean-Fashion-2_84fb69e7-156a-4a4f-a42b-3534dcad6e70.jpg?v=1734571370&width=1000" class="card-img-top" alt="Corean Style">
+    <div class="card-body text-center">
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <h5 class="card-title">Korean Style</h5>
+        <button class="btn btn-primary add-to-cart-btn" >
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view2.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+        
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="summerwear-tshirt" data-name="Summerwear T-Shirt" data-price="1399" data-image-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIHsTw68lfvDhhnoRHc3nf4uVEZ-c-ee2ThQ&s">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 1399</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-warning text-dark">
+      <i class="fa-solid fa-triangle-exclamation"></i> only 1 left
+    </span>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIHsTw68lfvDhhnoRHc3nf4uVEZ-c-ee2ThQ&s" class="card-img-top" alt="Summerwear">
+    <div class="card-body text-center">
+      <h5 class="card-title">Summerwear</h5>
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <button class="btn btn-primary add-to-cart-btn">
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view3.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+        
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="cotton-pant" data-name="Cotton Pant" data-price="1899" data-image-src="https://bofrike.in/wp-content/uploads/2024/04/desert-sand-korean-pant-1-510x612.jpg">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 1899</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-warning text-dark">
+      <i class="fa-solid fa-triangle-exclamation"></i> only 1 left
+    </span>
+    <img src="https://bofrike.in/wp-content/uploads/2024/04/desert-sand-korean-pant-1-510x612.jpg" class="card-img-top" alt="CottonPant">
+    <div class="card-body text-center">
+      <h5 class="card-title">CottonPant</h5>
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <button class="btn btn-primary add-to-cart-btn">
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view4.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+        
+<div class="row g-4 mt-4" id="product">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="hoody-sweatshirt" data-name="Hoody Sweatshirt" data-price="999" data-image-src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRTl-u88XiamuyZ0XNTe-Sl0pIhvBBF5cU2gZhmirBiEVQfBN-ze_nbJKXoTBhaHthYer9MDPQ6lN6O1QshlZjRPiOwRLdd2wZO4t...&usqp=CAc">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 999</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-warning text-dark ">
+      <i class="fa-solid fa-triangle-exclamation"></i> only 1 left
+    </span>
+    <img src="https://assets.ajio.com/medias/sys_master/root/20240914/OdVv/66e4e5581d763220fae7adb9/-473Wx593H-700420474-grey-MODEL.jpg" class="card-img-top" alt="hoody">
+    <div class="card-body text-center">
+      <h5 class="card-title">Hoody</h5>
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <button class="btn btn-primary">
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view5.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+        
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="men-boots" data-name="Men Boots" data-price="2199" data-image-src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjmZyVPXhmj_PnKrwNg2mRa8AyqsciU88jXDh2b_LqfsoxMjuoJwKy4Gp89c3jBvHw6MhUM7bfDRcPbCTLQA6cSn907v62-fWXtGuJCLl3H3p0CQSx64RxWDQ984DVYcMZXAE&usqp=CAc">
+  <div class="card h-100 shadow-sm position-relative">
+    <span class="price-tag position-absolute top-0 end-0 m-2">₹ 2199</span>
+    <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-warning text-dark ">
+      <i class="fa-solid fa-triangle-exclamation"></i> only 1 left
+    </span>
+    <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTjmZyVPXhmj_PnKrwNg2mRa8AyqsciU88jXDh2b_LqfsoxMjuoJwKy4Gp89c3jBvHw6MhUM7bfDRcPbCTLQA6cSn907v62-fWXtGuJCLl3H3p0CQSx64RxWDQ984DVYcMZXAE&usqp=CAc" class="card-img-top" alt="shoes">
+    <div class="card-body text-center">
+      <h5 class="card-title">Boots</h5>
+      <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+        <button class="btn btn-primary">
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary" onclick="window.location.href='view6.html'">
+          👁 View Details
+        </button>
+      </div>
+    </div>
+  </div>
+        </div>
+        
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="women-dress" data-name="Elegant Women's Dress" data-price="2999" data-image-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLu7q5H5eQ9b3xO0J4gK3jE7zS0B2Y1u6vXg&s">
+          <div class="card h-100 shadow-sm position-relative">
+            <span class="price-tag position-absolute top-0 end-0 m-2">₹ 2999</span>
+            <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-success text-white">
+              <i class="fa-solid fa-check"></i> In Stock
+            </span>
+            <img src="https://www.babyforest.in/cdn/shop/files/2_aa21d462-e467-410f-bb7c-fa646105e131_2000x2000.jpg?v=1707459367" class="card-img-top" alt="Women Dress">
+            <div class="card-body text-center">
+              <h5 class="card-title">Dress</h5>
+              <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+                <button class="btn btn-primary">
+                  🛒 Add to Cart
+                </button>
+                <button class="btn btn-outline-secondary" onclick="window.location.href='view7.html'">
+                  👁 View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+<div class="col-12 col-sm-6 col-md-4 col-lg-3 product-card" data-product-id="gym-treadmill" data-name="Folding Treadmill" data-price="25000" data-image-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-GvJ8JjR1Q5hL8H3XyW6P7lQ0Y1n5E9wV0Q&s">
+          <div class="card h-100 shadow-sm position-relative">
+            <span class="price-tag position-absolute top-0 end-0 m-2">₹ 25000</span>
+            <span class="stock-status position-absolute top-0 end-0 mt-5 me-2 bg-success text-white">
+              <i class="fa-solid fa-check"></i> In Stock
+            </span>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQogE-lmaUzWMPpbsgxxnleH7BMyGn2OhRUQQ&s" class="card-img-top" alt="Treadmill">
+            <div class="card-body text-center">
+              <h5 class="card-title">Treadmill</h5>
+              <div style="display: flex; flex-direction: column; width: 100%; gap: 10px;">
+                <button class="btn btn-primary">
+                  🛒 Add to Cart
+                </button>
+                <button class="btn btn-outline-secondary" onclick="window.location.href='view8.html'">
+                  👁 View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+    </section>
+      <hr>
+    <section>
+      <div style="color:blueviolet" class="text text-center mt-2" >
+        <p> © 2025 TaskPro. All rights reserved. ❤</p>
+      </div>
+    </section>
+
+    <footer class="bg-dark text-white py-3 mt-5 w-300 fixed-bottom">
+      <div class="d-flex justify-content-between align-items-center px-4">
+        <p class="mb-0">
+          ⚡ Welcome to TaskPro — Shop the best products today!
+        </p>
+        <span class="badge bg-info text-dark fs-6 px-3 py-2">Products: 8</span>
+      </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Helper functions for managing the cart in local storage
+    function getCart() {
+        const cart = localStorage.getItem('shoppingCart');
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        updateCartBadge(); // Update the badge after any cart change
+    }
+
+    // 2. Cart Notification Badge Logic
+    function updateCartBadge() {
+        const cart = getCart();
+        // Sum the quantities of ALL items in the cart
+        const totalQuantity = cart.reduce((total, item) => total + (item.quantity || 0), 0); 
+        const badge = document.getElementById('cart-count-badge');
+        
+        if (badge) {
+            badge.textContent = totalQuantity;
+            // Show badge only if the count is greater than 0
+            badge.style.display = totalQuantity > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // Run on initial page load
+    updateCartBadge(); 
+
+    // 3. Event listener for all "Add to Cart" buttons
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const productCard = this.closest('.product-card');
+            
+            // Extract product details from data attributes
+            const productId = productCard.getAttribute('data-product-id');
+            const name = productCard.getAttribute('data-name');
+            const price = parseFloat(productCard.getAttribute('data-price'));
+            const image = productCard.getAttribute('data-image-src');
+
+            if (!productId || !name || isNaN(price)) {
+                console.error("Missing critical product data.");
+                return;
+            }
+
+            const product = {
+                id: productId, 
+                name: name,
+                price: price, 
+                image: image,
+                quantity: 1 
+            };
+
+            let cart = getCart();
+            const existingItem = cart.find(item => item.id === product.id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(product);
+            }
+
+            saveCart(cart); // Saves the cart AND updates the badge
+        });
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

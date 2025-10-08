@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Settings - TaskPro</title>
+  <head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    .card {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .nav-tabs .nav-link {
+      color: #aaa;
+    }
+    .nav-tabs .nav-link.active {
+      color: #00d4b1;
+      border-bottom: 2px solid #00d4b1;
+    }
+    .btn-custom {
+      background: linear-gradient(90deg, #00d4b1, #00a3ff);
+      border: none;
+      color: #fff;
+      font-weight: 500;
+    }
+    .btn-custom:hover {
+      opacity: 0.9;
+    }
+    .btn-back {
+      background-color: #2c2c2c;
+      border: none;
+      color: #fff;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 2px solid #00d4b1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .form-control, .form-control:focus {
+      background-color: #2a2a2a;
+      border: 1px solid #444;
+      color: #fff;
+    }
+    .form-label {
+      color: #00d4b1;
+      font-weight: 500;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Left -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <!-- Categories Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Men</a></li>
+            <li><a class="dropdown-item" href="#">Women</a></li>
+            <li><a class="dropdown-item" href="#">Child</a></li>
+            <li><a class="dropdown-item" href="#">Gym</a></li>
+            <li><a class="dropdown-item" href="#">Others</a></li>
+          </ul>
+        </li>
+
+        <!-- Cart -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html"> &nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-cart-shopping"></i>Cart</a>
+        </li>
+
+        <!-- Notifications -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Right -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+            <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi Sasi</h6></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<br><br><br>
+
+    <!-- Right Side (Personal Info + Orders) -->
+    <div cla
+<div class="container py-5">
+  <div class="card p-4">
+    <h3 class="text-info mb-3">Profile Settings</h3>
+
+    <!-- Alert -->
+    <!-- <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill me-2"></i> Added cotton to your cart!
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div> -->
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4">
+      <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#profile">Profile</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#security">Security</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#preferences">Preferences</a></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Profile Tab -->
+      <div class="tab-pane fade show active" id="profile">
+        <div class="row">
+          <!-- Profile Picture -->
+          <div class="col-md-4 text-center align-items-center">
+            <div class="profile-pic" style="margin-left: 140px;">
+              <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" style="width: 200px; height:200px; " class="img-fluid">
+            </div>
+            <button class="btn btn-outline-light btn-sm mt-5"><i class="bi bi-upload"></i> Change</button>
+            <button class="btn btn-danger btn-sm mt-5"><i class="bi bi-trash"></i> Remove</button>
+          </div>
+
+          <!-- Account Info -->
+          <div class="col-md-8">
+            <form>
+              <h5 class="text-info">Account Information</h5>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-person-fill me-2"></i>Username</label>
+                <input type="text" class="form-control" value="sasi" >
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-envelope-fill me-2"></i>Email Address</label>
+                <input type="email" class="form-control" value="sasi123@gmail.com">
+              </div>
+
+              <h5 class="text-info">Personal Details</h5>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-telephone-fill me-2"></i>Phone Number</label>
+                <input type="text" class="form-control" value="9949169220">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label"><i class="bi bi-calendar-event-fill me-2"></i>Date of Birth</label>
+                <input type="text" class="form-control" value="15-07-2001">
+              </div>
+
+              <button type="submit" class="btn btn-custom w-100 mb-3">
+                <i class="bi bi-save me-2"></i>Update Profile
+              </button>
+            </form>
+
+            <a href="profile.html" class="btn btn-back w-100"><i class="bi bi-arrow-left me-2"></i> Back to Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr>
+
+    <section>
+      <div style="color:blueviolet" class="text text-center mt-2">
+        <p> © 2025 TaskPro. All rights reserved. ❤</p>
+      </div>
+    </section>
+    <hr>
+    
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

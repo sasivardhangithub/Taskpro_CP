@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskPro - Completed Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #121212; 
+      color: white;
+      padding-top: 80px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at center, rgba(30, 30, 30, 0.8) 0%, #121212 100%);
+    }
+    .cart-title {
+      text-align: center;
+      font-size: 28px;
+      margin: 20px 0 40px 0;
+      font-weight: bold;
+      color: white; 
+    }
+    .order-id-display {
+        display: none; 
+    }
+    .table {
+        background-color: white; 
+        color: #333;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+    .table th {
+      background-color: #dbeafe; 
+      color: black;
+      text-align: center;
+      font-weight: bold;
+      vertical-align: middle;
+      padding: 15px 10px;
+    }
+    .table td {
+      text-align: center;
+      vertical-align: middle;
+      color: #333; 
+    }
+    .table tbody tr:nth-child(even) {
+        background-color: #f1f1f1;
+    }
+    .grand-total-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+      margin-right: 15px; 
+    }
+    .grand-total {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      background-color: #3498db; 
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .grand-total span {
+      color: #fff; 
+      margin-left: 10px;
+    }
+    .action-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+        margin-bottom: 50px;
+    }
+    .btn-success {
+        background-color: #27ae60;
+        border-color: #27ae60;
+    }
+    .container {
+      flex: 1;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.5); 
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-dark text-white">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu" style="background:#f8f9fa; border:1px solid #ccc; min-width:180px;">
+
+              <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Men ▸</a>
+      <ul class="dropdown-menu">
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Summerwear</a></li>
+            <li><a class="dropdown-item" href="#">Casual</a></li>
+
+          </ul>
+        </li>
+
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Cotton Pant</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Women ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Shirts ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Crop Tops</a></li>
+            <li><a class="dropdown-item" href="#">Blouses</a></li>
+            <li><a class="dropdown-item" href="#">Korean</a></li>
+          </ul>
+        </li>
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Pants ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Jeans</a></li>
+            <li><a class="dropdown-item" href="#">Leggings</a></li>
+            <li><a class="dropdown-item" href="#">Palazzo</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Child ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Clothes ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Baby Wear</a></li>
+            <li><a class="dropdown-item" href="#">T-Shirts</a></li>
+            <li><a class="dropdown-item" href="#">Shorts</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Gym ▸</a>
+      <ul class="dropdown-menu">
+        <li class="dropdown-submenu">
+          <a class="dropdown-item" href="#">Equipments ▸</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Dumbbells</a></li>
+            <li><a class="dropdown-item" href="#">Treadmill</a></li>
+            <li><a class="dropdown-item" href="#">Yoga Mat</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown-submenu">
+      <a class="dropdown-item" href="#">Others ▸</a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Accessories</a></li>
+        <li><a class="dropdown-item" href="#">Bags</a></li>
+        <li><a class="dropdown-item" href="#">Shoes</a></li>
+      </ul>
+    </li>
+
+  </ul>
+</li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html">
+            <i class="fa-solid fa-cart-shopping"></i>Cart 
+            <span id="cart-count-badge" class="badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+            <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi,Sasi</h6></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+    <h2 class="cart-title"><i class="fa-solid fa-receipt"></i> Completed Cart</h2>
+
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="checkout-table-body">
+        <tr>
+          <td colspan="6" class="text-center text-secondary">Loading cart items...</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grand-total-container">
+        <div class="grand-total">
+            Grand Total: <span id="grandTotal">₹ 0.00</span>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+      <a href="cort.html" class="btn btn-outline-light btn-lg">← Back</a>
+      <button class="btn btn-success btn-lg" id="proceed-to-payment-btn">
+          <i class="fa-solid fa-check"></i> Proceed
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 TaskPro. All rights reserved. <span style="color:pink">♥</span></p>
+  </footer>
+
+  <script>
+    function generateOrderId() {
+        return Math.floor(1000000 + Math.random() * 9000000).toString();
+    }
+    function getCart() {
+        const cart = localStorage.getItem('shoppingCart');
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    function updateTotals() {
+      let grandTotal = 0;
+      document.querySelectorAll("#checkout-table-body tr").forEach(row => {
+        const priceElement = row.querySelector(".price");
+        if (priceElement) {
+            const priceText = row.querySelector(".price").textContent.replace('₹', '').trim();
+            const qtyText = row.querySelector(".quantity").textContent.trim();
+            const price = parseFloat(priceText) || 0;
+            const qty = parseInt(qtyText) || 0; 
+            const total = price * qty;
+            row.querySelector(".total").textContent = '₹ ' + total.toFixed(2);
+            grandTotal += total;
+        }
+      });
+      document.getElementById("grandTotal").textContent = "₹ " + grandTotal.toFixed(2);
+    }
+
+    function renderCheckoutTable() {
+        const orderId = generateOrderId();
+        const cart = getCart();
+        const tableBody = document.getElementById('checkout-table-body');
+        tableBody.innerHTML = ''; 
+
+        if (cart.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-secondary">
+                        Your cart is empty. <a href="homepage.html">Go shopping</a>.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            const itemTotal = item.price * item.quantity;
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${orderId}</td>
+                <td>
+                    <img src="${item.image}" width="80" style="object-fit: contain; max-height: 80px;">
+                </td>
+                <td class="text-start">${item.name}</td>
+                <td class="price">₹ ${item.price.toFixed(2)}</td>
+                <td class="quantity">${item.quantity}</td>
+                <td class="total fw-bold">₹ ${itemTotal.toFixed(2)}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // ✅ FIX: Attach the click handler here, after the button element is definitely on the page.
+        document.getElementById('proceed-to-payment-btn').onclick = () => {
+             // 🎯 This line now executes and redirects reliably
+             window.location.href = 'saveaddress.html';
+        };
+
+        updateTotals();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCheckoutTable);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+<head>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #1c1f23;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      background-color: #222529;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    /* Profile Card */
+    .profile-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    .profile-avatar img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #1c1f23;
+      box-shadow: 0 0 15px rgba(0,255,150,0.4);
+    }
+    .profile-username {
+      color: #4ade80;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin: 1.5rem 0;
+    }
+    .stat-box {
+      flex: 1;
+      margin: 0 0.3rem;
+      background-color: #2d3035;
+      padding: 0.8rem;
+      border-radius: 8px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #4ade80;
+    }
+    .edit-btn {
+      background: linear-gradient(90deg, #2193b0, #6dd5ed);
+      border: none;
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      color: #fff;
+    }
+    .edit-btn i {
+      margin-right: 6px;
+    }
+    /* Orders Table */
+    .table th, .table td {
+      vertical-align: middle;
+      border-color: #2e3237;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+   
+    .s1{
+      border: 0.5px solid white;
+      font-style: 0.9rem;
+    }
+    .btn-icon {
+      border: none;
+      background: transparent;
+      color: #101010;
+      font-size: 1.1rem;
+    }
+    .btn-icon:hover {
+      color: #0dcaf0;
+    }
+    /* Personal Info */
+    .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: #2d3035;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 1.2rem;
+      color: #0dcaf0;
+    }
+    .premium-badge {
+      background: #ffeb3b;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-primary">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" href="#">&nbsp;&nbsp;<i class="fa-solid fa-shop"></i> TaskPro</a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Left -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="homepage.html"><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</a>
+        </li>
+
+        <!-- Categories Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Categories
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Men</a></li>
+            <li><a class="dropdown-item" href="#">Women</a></li>
+            <li><a class="dropdown-item" href="#">Child</a></li>
+            <li><a class="dropdown-item" href="#">Gym</a></li>
+            <li><a class="dropdown-item" href="#">Others</a></li>
+          </ul>
+        </li>
+
+        <!-- Cart -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="cort.html"> &nbsp;&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-cart-shopping"></i>Cart</a>
+        </li>
+
+        <!-- Notifications -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          &nbsp;&nbsp;&nbsp;&nbsp;Notifications
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-item text-muted">No new notifications</li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">View all</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Right -->
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" alt="Profile" class="rounded-circle me-2" style="width:28px; height:28px; object-fit:cover;">
+            <span class="fw-bold">sasi</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Hi Sasi</h6></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa-solid fa-id-card"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="#orders"><i class="fa-solid fa-history"></i> Order History</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<br><br><br>
+<div class="container my-5">
+  <div class="row g-4">
+    
+    <!-- Profile Section (LEFT) -->
+    <div class="col-lg-4">
+      <div class="card profile-card align-items-center">
+     
+          <img src="https://i.pinimg.com/564x/02/78/84/027884908c2996f94f2dbcb90a1c735f.jpg" style="width: 200px ;height: 200px;" alt="Profile" class=" d-flex justify-content-center align-items-center rounded-circle shadow-lg img-fluid card-img-top">
+       
+        <div class="profile-username">sasi</div>
+        <p class="text-white"><i class="bi bi-calendar-event me-1"></i> Member since August 2025</p>
+
+        <div class="stats">
+          <div class="stat-box">
+            <strong>5</strong>
+            <small class="text-white">ORDERS</small>
+          </div>
+          <div class="stat-box">
+            <strong>21 yrs<br>10 mos</strong>
+            <small class="text-white">MEMBER</small>
+          </div>
+          <div class="stat-box">
+            <strong><i class="bi bi-check2"></i></strong>
+            <small class="text-white">VERIFIED</small>
+          </div>
+        </div>
+        <a href="settings.html" style="text-decoration: none;" class="edit-btn d-block text-center">
+    <i class="bi bi-gear-fill"></i> Edit Profile
+</a>
+    </div>
+</div>
+
+    <!-- Right Side (Personal Info + Orders) -->
+    <div class="col-lg-8">
+      
+      <!-- Personal Information Section -->
+      <div class="card p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5><i class="bi bi-person-circle me-2"></i> Personal Information</h5>
+          <span class="premium-badge">PREMIUM MEMBER</span>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-person-fill"></i></div>
+              <div>
+                <small class="text-muted">Username</small>
+                <div class="text-white">sasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <small class="text-muted">Email</small>
+                <div class="text-white">sasi123@gmail.com</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <small class="text-muted">Phone Number</small>
+                <div class="text-white">9949169220</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-calendar-event-fill"></i></div>
+              <div>
+                <small class="text-muted">Date of Birth</small>
+                <div class="text-white">June 15, 2001</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="text-success mb-0"><i class="bi bi-lock-fill me-2"></i> Recent Orders</h5>
+    <div class="dropdown">
+      <button class="btn btn-dark btn-sm rounded-pill dropdown-toggle" data-bs-toggle="dropdown">Last 5 Orders</button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#">Last 5 Orders</a></li>
+        <li><a class="dropdown-item" href="#">Last Month</a></li>
+        <li><a class="dropdown-item" href="#">Last 3 Months</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ORDER ID</th>
+                <th>DATE</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>order_RD52V...</td>
+                <td>Sep 03, 2025</td>
+                <td><strong>₹3100.0</strong></td>
+                <td><span class="btn bg-danger btn-sm s1">Cancelled</span></td>
+                <td>
+                  <button class="btn-icon"><i class="bi bi-eye-fill"></i></button>
+                  <button class="btn-icon"><i class="bi bi-download"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>order_RCNzS...</td>
+                <td>Sep 01, 2025</td>
+                <td><strong>₹1190.4</strong></td>
+                <td><span class="btn bg-info btn-sm s1">Pending&nbsp;&nbsp;</span></td>
+                <td>
+                  <button class="btn-icon"><i class="bi bi-eye-fill"></i></button>
+                  <button class="btn-icon"><i class="bi bi-download"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>order_RCMfg...</td>
+                <td>Sep 01, 2025</td>
+                <td><strong>₹288.0</strong></td>
+                <td><span class="btn bg-warning btn-sm s1">Shipped&nbsp;&nbsp; </span></td>
+                <td>
+                  <button class="btn-icon"><i class="bi bi-eye-fill"></i></button>
+                  <button class="btn-icon"><i class="bi bi-download"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>order_RCBru...</td>
+                <td>Sep 01, 2025</td>
+                <td><strong>₹4499.98</strong></td>
+                <td><span class="btn bg-success btn-sm s1">Delivered</span></td>
+                <td>
+                  <button class="btn-icon"><i class="bi bi-eye-fill"></i></button>
+                  <button class="btn-icon"><i class="bi bi-download"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>order_RC3y9...</td>
+                <td>Aug 31, 2025</td>
+                <td><strong>₹550.0</strong></td>
+                <td><span class="btn bg-success btn-sm s1">Delivered</span></td>
+                <td>
+                  <button class="btn-icon"><i class="bi bi-eye-fill"></i></button>
+                  <button class="btn-icon"><i class="bi bi-download"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="text-end">
+          <a href="#" class="btn btn-success btn-lg rounded-3 mt-2">
+            View All Orders <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<hr>
+
+    <section>
+      <div style="color:blueviolet" class="text text-center mt-2">
+        <p> © 2025 TaskPro. All rights reserved. ❤</p>
+      </div>
+    </section>
+    <hr>
+    
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
